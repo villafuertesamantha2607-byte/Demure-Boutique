@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title> Boutique </title>
 <style>
@@ -13,16 +14,23 @@ body
 background-color: #F3EDE3;
 color: #252C35;
 margin: 0;
+display: flex;
+flex-direction: column;
+height: 100vh;
+}
+.layout
+{
+display: flex;
+flex: 1;
+min-height: 0;
 }
 .boutique
 {
 background-color: #252C35;
-font-family: "Palatino Linotype", serif;
 font-size: 25px;
 display: flex;
-width: 200px;
-height: 100vh;
 flex-direction: column;
+width: 200px;
 flex-shrink: 0;
 overflow-y: auto;
 }
@@ -51,21 +59,10 @@ font-size: 20px;
 background-color: #F3EDE3;
 color: #252C35;
 }
-.layout
-{
-display: flex;
-height: 100vh;
-}
-.navigation
-{
-display: flex;
-flex-direction: column;
-width: 200px;
-flex-shrink: 0;
-}
 iframe
 {
 flex: 1;
+min-width: 0;
 border: none;
 }
 footer
@@ -74,30 +71,20 @@ background-color: #252C35;
 color: #F3EDE3;
 border-top: 2px solid #F3EDE3;
 text-align: center;
-padding: 15px;
-font-family: "Palatino Linotype", serif;
+padding: 8px;
 }
 footer p
 {
-margin: 5px;
-font-size: 14px;
+margin: 3px;
+font-size: 13px;
 }
-@media (max-width: 600px)
+@media (max-width: 900px)
 {
-header
-{
-font-size: 70px;
-height: 300px;
+.boutique { width: 120px; font-size: 15px; }
+.boutique a, .clothing summary { padding: 10px 8px; }
+.clothing a { padding: 8px 14px; font-size: 13px; }
+footer p { font-size: 11px; }
 }
-a
-{
-width: auto;
-height: auto;
-margin: 20px;
-font-size: 18px;
-}
-}
-
 </style>
 </head>
 <body>
@@ -123,33 +110,7 @@ font-size: 18px;
 
 <iframe src="newarrivals.html" name="boutiqueContent"></iframe>
 
-<script>
-const frame = document.querySelector('iframe[name="boutiqueContent"]');
-const links = document.querySelectorAll('.boutique a');
-
-// remember the side link that was clicked
-links.forEach(function(link)
-{
-link.addEventListener("click", function()
-{
-sessionStorage.setItem("boutiquePage", link.getAttribute("href"));
-});
-});
-
-// load it again after a refresh
-const saved = sessionStorage.getItem("boutiquePage");
-if (saved)
-{
-frame.src = saved;
-
-// reopen Clothing Line if the page is inside it
-const active = document.querySelector('.clothing a[href="' + saved + '"]');
-if (active)
-{
-document.querySelector('details.clothing').open = true;
-}
-}
-</script>
+</div>
 
 <footer>
 <p><em>Discover your style. Dress with intention. Be Demure.</em></p>
@@ -158,6 +119,29 @@ document.querySelector('details.clothing').open = true;
 <p>&copy; 2026 Demure. All rights reserved.</p>
 </footer>
 
-</div>
+<script>
+const frame = document.querySelector('iframe[name="boutiqueContent"]');
+const links = document.querySelectorAll('.boutique a');
+
+links.forEach(function(link)
+{
+link.addEventListener("click", function()
+{
+sessionStorage.setItem("boutiquePage", link.getAttribute("href"));
+});
+});
+
+const saved = sessionStorage.getItem("boutiquePage");
+if (saved)
+{
+frame.src = saved;
+
+if (document.querySelector('.clothing a[href="' + saved + '"]'))
+{
+document.querySelector('details.clothing').open = true;
+}
+}
+</script>
+
 </body>
 </html>
