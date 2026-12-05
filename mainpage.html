@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> Main Page </title>
+<style>
+body
+{
+background-color: #F3EDE3;
+margin: 0;
+}
+header
+{
+font-family: "Palatino Linotype", serif;
+font-size: 70px;
+color: #252C35;
+text-align: center;
+padding-bottom: 10px;
+}
+nav
+{
+font-family: "Palatino Linotype", serif;
+border: 2px solid #252C35;
+margin: 0px;
+text-align: center;
+background-color: #252C35;
+}
+.top
+{
+position: relative;
+}
+.search
+{
+position: absolute;
+right: 30px;
+top: 50%;
+transform: translateY(-50%);
+}
+#searchBox
+{
+width: 220px;
+padding: 8px 15px;
+border: 2px solid #252C35;
+border-radius: 20px;
+background-color: #F3EDE3;
+color: #252C35;
+}
+#results
+{
+position: absolute;
+right: 0;
+top: 100%;
+white-space: nowrap;
+z-index: 1;
+font-family: "Palatino Linotype", serif;
+}
+#results a
+{
+padding: 8px 12px;
+}
+a
+{
+font-family: "Palatino Linotype", serif;
+color:#F3EDE3;
+background-color: #252C35;
+border:2px solid #252C35;
+border-top: none;
+border-bottom: none;
+padding: 20px;
+display: inline-block;
+transition: background-color 2s;
+text-decoration: none;
+}
+a:hover
+{
+background-color: #F3EDE3;
+color: #252C35;
+}
+iframe
+{
+width: 100%;
+height: 500px;
+border: none;
+display: flex;
+flex-direction: column;
+height: 100vh;
+margin: 0;
+
+</style>
+
+</head>
+<body>
+<div class="top">
+<header> Demure </header>
+
+<div class="search">
+<form id="searchForm">
+<input type="search" id="searchBox" placeholder="Search..." required>
+</form>
+<div id="results"></div>
+</div>
+</div>
+
+<nav>
+<div class="navigation">
+<a href="home.html" target="main" onclick="showFrame()"> Home </a>
+<a href="collections.html" target ="main" onclick="showFrame()"> Collections </a>
+<a href="boutique.html" target="main" onclick="showFrame()"> Boutique </a>
+<a href="sizeguide.html" target="main" onclick="showFrame()"> Size Guide </a>
+<a href="styleguide.html" target="main" onclick="showFrame()"> Style Guide </a>
+<a href="locations.html" target="main" onclick="showFrame()"> Locations </a>
+<a href="contacts.html" target="main" onclick="showFrame()"> Contacts </a>
+</div>
+</nav>
+
+<iframe src="home.html" name="main" target="main"></iframe>
+<script>
+const frame = document.querySelector('iframe[name="main"]');
+const links = document.querySelectorAll('.navigation a');
+
+// remember the menu link that was clicked
+links.forEach(function(link)
+{
+link.addEventListener("click", function()
+{
+sessionStorage.setItem("page", link.getAttribute("href"));
+});
+});
+
+// open it again after a refresh
+const saved = sessionStorage.getItem("page");
+if (saved)
+{
+frame.src = saved;
+}
+</script>
+
+<script>
+const pages = [
+{ title: "Home", url: "home.html", words: "featured casual chic winter welcome" },
+{ title: "Collections", url: "collections.html", words: "summer autumn spring holiday christmas streetwear sporty" },
+{ title: "Boutique", url: "boutique.html", words: "tops skirts pants dress jacket best sellers new arrivals" },
+{ title: "Size Guide", url: "sizeguide.html", words: "size bust waist hips" },
+{ title: "Locations", url: "locations.html", words: "bulacan malabon paranaque map branch" },
+{ title: "Contacts", url: "contacts.html", words: "contact email phone" }
+];
+
+document.getElementById("searchForm").addEventListener("submit", function(event)
+{
+event.preventDefault();
+const query = document.getElementById("searchBox").value.trim().toLowerCase();
+const results = document.getElementById("results");
+results.textContent = "";
+if (!query) return;
+
+const found = pages.filter(function(page)
+{
+return (page.title + " " + page.words).toLowerCase().includes(query);
+});
+
+found.forEach(function(page)
+{
+const link = document.createElement("a");
+link.href = page.url;
+link.target = "main";
+link.textContent = page.title;
+link.style.marginRight = "15px";
+results.appendChild(link);
+});
+
+if (found.length === 0)
+{
+results.textContent = "No results found.";
+}
+});
+</script>
+<script>
+document.addEventListener("click", function(event)
+{
+const results = document.getElementById("results");
+const box = document.getElementById("searchBox");
+
+// a result was clicked, or the click was outside the search area
+if (event.target.closest("#results a") || !event.target.closest(".search"))
+{
+results.textContent = "";
+box.value = "";
+}
+});
+
+// also close when the box is cleared
+document.getElementById("searchBox").addEventListener("input", function()
+{
+if (this.value === "")
+{
+document.getElementById("results").textContent = "";
+}
+});
+</script>
+
+</body>
+</html>

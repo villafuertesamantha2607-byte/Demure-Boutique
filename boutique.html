@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> Boutique </title>
+<style>
+*
+{
+font-family: "Palatino Linotype", serif;
+}
+body
+{
+background-color: #F3EDE3;
+color: #252C35;
+margin: 0;
+}
+.boutique
+{
+background-color: #252C35;
+font-family: "Palatino Linotype", serif;
+font-size: 25px;
+display: flex;
+width: 200px;
+height: 100vh;
+flex-direction: column;
+flex-shrink: 0;
+overflow-y: auto;
+}
+.boutique a
+{
+color: #F3EDE3;
+text-decoration: none;
+padding: 15px 20px;
+transition: background-color 2s;
+}
+.clothing summary
+{
+color: #F3EDE3;
+padding: 15px 20px;
+cursor: pointer;
+}
+.clothing a
+{
+display: block;
+padding: 10px 40px;
+font-size: 20px;
+}
+.boutique a:hover,
+.clothing summary:hover
+{
+background-color: #F3EDE3;
+color: #252C35;
+}
+.layout
+{
+display: flex;
+height: 100vh;
+}
+.navigation
+{
+display: flex;
+flex-direction: column;
+width: 200px;
+flex-shrink: 0;
+}
+iframe
+{
+flex: 1;
+border: none;
+}
+footer
+{
+background-color: #252C35;
+color: #F3EDE3;
+border-top: 2px solid #F3EDE3;
+text-align: center;
+padding: 15px;
+font-family: "Palatino Linotype", serif;
+}
+footer p
+{
+margin: 5px;
+font-size: 14px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<nav class="boutique">
+<a href="newarrivals.html" target="boutiqueContent">New Arrivals</a>
+
+<details class="clothing">
+<summary>Clothing Line</summary>
+<a href="clothing.html" target="boutiqueContent">Tops</a>
+<a href="skirts.html" target="boutiqueContent">Skirts</a>
+<a href="pants.html" target="boutiqueContent">Pants</a>
+<a href="dress.html" target="boutiqueContent">Dress</a>
+<a href="jacketssweaters.html" target="boutiqueContent">Jackets/Sweaters</a>
+</details>
+
+<a href="collections.html" target="boutiqueContent">Collections</a>
+<a href="accessories.html" target="boutiqueContent">Accessories</a>
+<a href="bestsellers.html" target="boutiqueContent">Best Sellers</a>
+</nav>
+
+<iframe src="newarrivals.html" name="boutiqueContent"></iframe>
+
+<script>
+const frame = document.querySelector('iframe[name="boutiqueContent"]');
+const links = document.querySelectorAll('.boutique a');
+
+// remember the side link that was clicked
+links.forEach(function(link)
+{
+link.addEventListener("click", function()
+{
+sessionStorage.setItem("boutiquePage", link.getAttribute("href"));
+});
+});
+
+// load it again after a refresh
+const saved = sessionStorage.getItem("boutiquePage");
+if (saved)
+{
+frame.src = saved;
+
+// reopen Clothing Line if the page is inside it
+const active = document.querySelector('.clothing a[href="' + saved + '"]');
+if (active)
+{
+document.querySelector('details.clothing').open = true;
+}
+}
+</script>
+
+<footer>
+<p><em>Discover your style. Dress with intention. Be Demure.</em></p>
+<p>Bulacan | Malabon | Parañaque</p>
+<p>demurest_elegant@gmail.com | 0998 343 7445</p>
+<p>&copy; 2026 Demure. All rights reserved.</p>
+</footer>
+
+</div>
+</body>
+</html>

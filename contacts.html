@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> Contacts </title>
+<style>
+*
+{
+font-family: "Palatino Linotype", serif;
+}
+body
+{
+background-color: #252C35;
+color: #F3EDE3;
+margin: 0;
+display: flex;
+flex-direction: column;
+min-height: 100vh;
+}
+header
+{
+font-size: 50px;
+padding: 20px 30px 0;
+}
+.container
+{
+border-bottom: 2px solid #F3EDE3;
+}
+.container h3
+{
+font-size: 22px;
+padding: 0 30px;
+}
+.row
+{
+display: flex;
+flex: 1;
+}
+.contacts
+{
+width: 50%;
+box-sizing: border-box;
+padding: 20px 30px 30px;
+border-right: 2px solid #F3EDE3;
+}
+.contacts h3
+{
+font-size: 40px;
+margin-top: 0;
+}
+.contacts h4
+{
+font-size: 25px;
+margin-bottom: 10px;
+}
+.contacts a
+{
+color: #F3EDE3;
+font-size: 25px;
+}
+#contactForm
+{
+display: flex;
+flex-direction: column;
+align-self: flex-start;
+gap: 10px;
+width: 450px;
+max-width: 45%;
+margin: 30px;
+}
+#contactForm input,
+#contactForm textarea
+{
+background-color: #1E232C;
+color: #F3EDE3;
+border: 1px solid #8A8A85;
+border-radius: 8px;
+padding: 12px 10px;
+font-size: 16px;
+}
+#contactForm textarea
+{
+resize: vertical;
+}
+#contactForm button
+{
+background-color: #F3EDE3;
+color: #252C35;
+border: none;
+border-radius: 8px;
+padding: 12px;
+font-weight: bold;
+cursor: pointer;
+}
+footer
+{
+background-color: #252C35;
+color: #F3EDE3;
+border-top: 2px solid #F3EDE3;
+text-align: center;
+padding: 15px;
+font-family: "Palatino Linotype", serif;
+}
+footer p
+{
+margin: 5px;
+font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<header> Any Fashionable Concerns? </header>
+<h3> Feel free to contact us anytime if you have questions, concerns, or inquiries about our collections and services. We are always happy to assist you and look forward to connecting with you! </h3>
+</div>
+
+<div class="row">
+
+<div class="contacts">
+<h3> Contacts </h3>
+<h4> Email us at: </h4>
+<a href="mailto:demurest_elegant@gmail.com?subject=Inquiry%20about%20Demure" target="_blank">demurest_elegant@gmail.com</a>
+<h4> Call us at: </h4>
+<a href="tel:+639983437445">09983437445</a>
+</div>
+
+<form id="contactForm">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="email" id="email" placeholder="Your Email" required>
+<input type="text" id="subject" placeholder="Subject" required>
+<textarea id="message" rows="4" placeholder="Write your message..." required></textarea>
+<button type="submit">SEND MESSAGE</button>
+</form>
+
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(event)
+{
+event.preventDefault();
+const value = function(id) { return document.getElementById(id).value; };
+const body = value("message") + "\n\nFrom: " + value("name") + " (" + value("email") + ")";
+
+window.open("mailto:demurest_elegant@gmail.com?subject=" +
+encodeURIComponent(value("subject")) + "&body=" + encodeURIComponent(body));
+});
+</script>
+
+<footer>
+<p><em>Discover your style. Dress with intention. Be Demure.</em></p>
+<p>Bulacan | Malabon | Parañaque</p>
+<p>demurest_elegant@gmail.com | 0998 343 7445</p>
+<p>&copy; 2026 Demure. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> Collections </title>
+<style>
+*
+{
+font-family: "Palatino Linotype", serif;
+}
+body
+{
+background-color: #252C35;
+color: #F3EDE3;
+margin: 0;
+}
+header
+{
+font-size: 50px;
+background-color: #252C35;
+color:#F3EDE3;
+text-align: center;
+font-weight:bold;
+}
+.main
+{
+border: 2px solid #F3EDE3;
+margin: 20px;
+padding:0;
+}
+.gallery
+{
+display: flex;
+gap: 30px;
+border: 2px solid #F3EDE3;
+}
+.left
+{
+flex: 1;
+min-width: 0;
+}
+.right
+{
+flex: 1;
+border-left: 2px solid #F3EDE3;
+padding-left: 30px;
+}
+.mainImage
+{
+width: 100%;
+height: 450px;
+object-fit: contain;
+margin-top: 10px;
+}
+.thumbs
+{
+display: flex;
+justify-content: safe center;
+gap: 20px;
+overflow-x: auto;
+padding: 10px;
+}
+.thumb
+{
+width: 100px;
+height: 80px;
+object-fit: cover;
+object-position: top;
+border: 3px solid transparent;
+border-radius: 10px;
+flex-shrink: 0;
+cursor: pointer;
+}
+.thumb.active
+{
+border-color: #EC4C89;
+}
+.mainTitle
+{
+font-size: 40px;
+margin-top: 0;
+}
+.mainText
+{
+font-size: 20px;
+}
+footer
+{
+background-color: #252C35;
+color: #F3EDE3;
+border-top: 2px solid #F3EDE3;
+text-align: center;
+padding: 15px;
+font-family: "Palatino Linotype", serif;
+}
+footer p
+{
+margin: 5px;
+font-size: 14px;
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="main">
+<header> Seasonal </header>
+<div class="gallery">
+
+<div class="left">
+<img class="mainImage" src="summer.jpg" alt="Summer">
+
+<div class="thumbs">
+<img class="thumb active" src="summer.jpg" alt="Summer"
+data-title="Summer" data-text="Inspired by East Asian elegance and modern resort fashion, this ensemble pairs a floral burgundy halter top with a flowing ivory asymmetrical skirt for a graceful, feminine look. Crafted with eco-conscious silk alternatives, organic cotton, and recycled satin, it embraces sustainable style without sacrificing comfort. Lightweight, breathable, and effortlessly chic, it's perfect for tropical escapes, seaside strolls, and dreamy summer getaways.">
+
+<img class="thumb" src="featuredwinter.jpg" alt="Winter"
+data-title="Winter" data-text="Inspired by the elegance and charm of winter fashion, this sophisticated outfit combines classic European style with cozy cold-weather essentials. The ensemble features a crisp white blouse with delicate black piping, a charming Peter Pan collar, and a dainty black ribbon bow that adds a feminine and polished touch. Paired with a high-waisted beige-and-brown plaid pleated mini skirt, the outfit creates a timeless preppy aesthetic. A long, tailored camel-colored coat draped over the shoulders provides warmth and effortless sophistication, while the soft cream beret adds a chic Parisian-inspired accent. Completing the look are brown knee-high lace-up boots with heels, sheer neutral-toned tights, and a structured brown handbag that beautifully complements the warm earthy palette. The combination of cozy layers, rich neutral shades, and elegant details makes this outfit perfect for winter strolls, city outings, and stylish cold-weather occasions.">
+
+<img class="thumb" src="autumn1.jpg" alt="Autumn"
+data-title="Autumn" data-text="Inspired by timeless Parisian street style and romantic autumn aesthetics, this ensemble pairs a soft blush belted coat with sleek black essentials for an effortlessly elegant look. Featuring eco-conscious materials such as recycled wool, organic cotton, and responsibly sourced fibers, it embraces sustainable fashion while prioritizing warmth and comfort. Its cozy layering and refined silhouette make it perfect for crisp autumn strolls, café dates, and stylish seasonal getaways.">
+
+<img class="thumb" src="spring.jpg" alt="Spring"
+data-title="Spring" data-text="Inspired by romantic French café fashion and soft vintage aesthetics, this ensemble pairs a delicate white lace-trimmed dress with vibrant red accessories for a fresh, feminine look. Featuring eco-conscious materials such as organic cotton, linen, and recycled fibers, it embraces sustainable style while remaining lightweight and breathable. Its effortless elegance makes it perfect for spring picnics, café dates, garden strolls, and sunlit getaways.">
+</div>
+</div>
+
+<div class="right">
+<h3 class="mainTitle">Summer</h3>
+<p class="mainText">Inspired by East Asian elegance and modern resort fashion, this ensemble pairs a floral burgundy halter top with a flowing ivory asymmetrical skirt for a graceful, feminine look. Crafted with eco-conscious silk alternatives, organic cotton, and recycled satin, it embraces sustainable style without sacrificing comfort. Lightweight, breathable, and effortlessly chic, it's perfect for tropical escapes, seaside strolls, and dreamy summer getaways.</p>
+</div>
+
+</div>
+</div>
+
+<div class="main">
+<header> Holiday Special </header>
+<div class="gallery">
+
+<div class="left">
+<img class="mainImage" src="christmas.jpg" alt="Christmas">
+
+<div class="thumbs">
+<img class="thumb active" src="christmas.jpg" alt="Christmas"
+data-title="Yuletide Elegance" data-text="Inspired by the warmth, elegance, and magic of the Christmas season, this enchanting gown combines timeless holiday charm with sustainable fashion. The dress features a luxurious deep-red velvet-inspired bodice with an elegant off-the-shoulder neckline, beautifully accented by soft, snow-white faux-fur trim. A delicate red velvet bow at the neckline adds a festive and feminine touch. The skirt showcases a charming green-and-red tartan plaid pattern, reminiscent of traditional Christmas decorations and cozy winter celebrations. A dramatic flowing red overskirt, finished with fluffy white trim and oversized velvet bows, creates a romantic silhouette. Beneath it, layers of soft white ruffles add graceful movement and a dreamy, snow-inspired finish.">
+
+<img class="thumb" src="christmas2.jpg" alt="Christmas"
+data-title="The Scarlet Embrace" data-text="Inspired by the warmth and joy of the Christmas season, this stylish sweater dress combines cozy comfort with timeless holiday elegance. The design features an oversized, chunky red knit silhouette with a relaxed fit, voluminous balloon sleeves, ribbed cuffs, and a dramatic oversized cowl neckline that provides both warmth and sophistication. The rich Christmas-red color captures the festive spirit, symbolizing love, joy, and the warmth of holiday celebrations. Its textured cable-knit details add depth and a handcrafted charm, making it perfect for cozy winter gatherings, Christmas shopping, and festive occasions. Paired with sleek black knee-high boots, the outfit creates a chic balance between comfort and modern holiday fashion.">
+
+<img class="thumb" src="christmas3.jpg" alt="Christmas"
+data-title="Winter's Embrace" data-text="Inspired by the warmth and joy of the Christmas season, this stylish sweater dress combines cozy comfort with timeless holiday elegance. The design features an oversized, chunky red knit silhouette with a relaxed fit, voluminous balloon sleeves, ribbed cuffs, and a dramatic oversized cowl neckline that provides both warmth and sophistication. The rich Christmas-red color captures the festive spirit, symbolizing love, joy, and the warmth of holiday celebrations. Its textured cable-knit details add depth and a handcrafted charm, making it perfect for cozy winter gatherings, Christmas shopping, and festive occasions. Paired with sleek black knee-high boots, the outfit creates a chic balance between comfort and modern holiday fashion.">
+</div>
+</div>
+
+<div class="right">
+<h3 class="mainTitle">Yuletide Elegance</h3>
+<p class="mainText">Inspired by the warmth, elegance, and magic of the Christmas season, this enchanting gown combines timeless holiday charm with sustainable fashion. The dress features a luxurious deep-red velvet-inspired bodice with an elegant off-the-shoulder neckline, beautifully accented by soft, snow-white faux-fur trim. A delicate red velvet bow at the neckline adds a festive and feminine touch. The skirt showcases a charming green-and-red tartan plaid pattern, reminiscent of traditional Christmas decorations and cozy winter celebrations. A dramatic flowing red overskirt, finished with fluffy white trim and oversized velvet bows, creates a romantic silhouette. Beneath it, layers of soft white ruffles add graceful movement and a dreamy, snow-inspired finish.</p>
+</div>
+
+</div>
+</div>
+
+<div class="main">
+<header> Styles & Looks </header>
+<div class="gallery">
+
+<div class="left">
+<img class="mainImage" src="featured1.jpg" alt="Casual Chic">
+
+<div class="thumbs">
+<img class="thumb active" src="featured1.jpg" alt="Casual Chic"
+data-title="Casual Chic" data-text="Inspired by the elegance of modern feminine fashion, this casual chic ensemble beautifully combines cozy comfort with timeless sophistication. The outfit features a soft ivory off-the-shoulder knitted sweater with a relaxed fit and delicate ribbed texture, creating a warm yet effortlessly elegant look. Paired with a high-waisted, dusty-rose midi skirt, the ensemble showcases a graceful A-line silhouette adorned with intricate floral embroidery and delicate three-dimensional appliqués that add a romantic and luxurious touch. The soft pastel color palette enhances its feminine charm, while the pearl-embellished mini handbag adds a refined accessory. Completing the look are elegant champagne-gold open-toe heels that bring a subtle touch of glamour. With its combination of comfortable knitwear, flowing fabric, and delicate details, this outfit is perfect for brunch dates, casual celebrations, afternoon gatherings, and elegant daytime occasions.">
+
+<img class="thumb" src="altoutfit.jpg" alt="Alt"
+data-title="Alternative Style" data-text="This design embraces a dark romantic gothic aesthetic, combining femininity, elegance, and a touch of mystery. The dress features a fitted deep burgundy halter-neck bodice with intricate black lace detailing around the neckline, creating a sophisticated and alluring appearance. Its ruched waist accentuates the silhouette, while the layered asymmetrical skirt adds volume, texture, and graceful movement. The combination of burgundy fabric and black lace creates a striking contrast, giving the outfit a dramatic yet romantic appeal. The sheer lace layers, high-low hemline, and delicate floral patterns add a vintage-inspired touch. Paired with black lace stockings, fingerless gloves, and dark heels, the ensemble completes a bold and effortlessly elegant gothic look.">
+
+<img class="thumb" src="streetwear.jpg" alt="streetwear"
+data-title="Streetwear" data-text="This outfit showcases a unique blend of grunge fashion, dark academia, and contemporary streetwear, creating an edgy yet fashionable aesthetic. It combines classic plaid patterns with oversized denim pieces, giving the look a relaxed, rebellious, and effortlessly stylish appeal. The top features a fitted red plaid halter-style corset with a matching choker neckline and an asymmetrical cutout detail. Its structured silhouette highlights the waist while the traditional tartan pattern adds a vintage-inspired touch. The outfit is paired with oversized, wide-leg light-wash denim jeans, creating a striking contrast between the fitted upper body and the loose, relaxed bottoms. The styling is elevated with a long plaid necktie worn as a belt accent, layered chains, hanging accessories, and decorative straps around the waist. These details add personality and an unconventional streetwear edge.">
+<img class="thumb" src="sporty.jpg" alt="sporty"
+data-title="Sporty" data-text="This outfit showcases a beautiful blend of minimalist athleisure and soft girl fashion, combining sporty functionality with a feminine, polished aesthetic. Its monochromatic pastel-pink color palette creates a fresh, youthful, and effortlessly chic appearance. The ensemble features a fitted, long-sleeved zip-up jacket with a flattering silhouette, structured seams, and a slightly raised collar. The front zipper allows adjustable styling, while the extended sleeves add a sleek and modern touch. Paired with matching high-waisted leggings, the outfit creates a coordinated look that enhances the natural silhouette while providing flexibility and comfort. The soft pastel-pink shade adds a delicate and feminine appeal, while the clean design makes the ensemble versatile for casual outings, light workouts, errands, and everyday wear. Finished with simple white athletic sneakers and delicate gold jewelry, the look achieves the perfect balance between sporty comfort and understated elegance.">
+</div>
+</div>
+
+<div class="right">
+<h3 class="mainTitle">Casual Chic</h3>
+<p class="mainText">Inspired by the elegance of modern feminine fashion, this casual chic ensemble beautifully combines cozy comfort with timeless sophistication. The outfit features a soft ivory off-the-shoulder knitted sweater with a relaxed fit and delicate ribbed texture, creating a warm yet effortlessly elegant look. Paired with a high-waisted, dusty-rose midi skirt, the ensemble showcases a graceful A-line silhouette adorned with intricate floral embroidery and delicate three-dimensional appliqués that add a romantic and luxurious touch. The soft pastel color palette enhances its feminine charm, while the pearl-embellished mini handbag adds a refined accessory. Completing the look are elegant champagne-gold open-toe heels that bring a subtle touch of glamour. With its combination of comfortable knitwear, flowing fabric, and delicate details, this outfit is perfect for brunch dates, casual celebrations, afternoon gatherings, and elegant daytime occasions.</p>
+</div>
+
+</div>
+</div>
+
+</main>
+
+<script>
+document.querySelectorAll(".main").forEach(function(section)
+{
+const image = section.querySelector(".mainImage");
+const title = section.querySelector(".mainTitle");
+const text = section.querySelector(".mainText");
+
+section.querySelectorAll(".thumb").forEach(function(thumb)
+{
+thumb.addEventListener("click", function()
+{
+image.src = thumb.src;
+image.alt = thumb.alt;
+title.textContent = thumb.dataset.title;
+text.textContent = thumb.dataset.text;
+
+section.querySelector(".thumb.active").classList.remove("active");
+thumb.classList.add("active");
+});
+});
+});
+</script>
+<footer>
+<p><em>Discover your style. Dress with intention. Be Demure.</em></p>
+<p>Bulacan | Malabon | Parañaque</p>
+<p>demurest_elegant@gmail.com | 0998 343 7445</p>
+<p>&copy; 2026 Demure. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

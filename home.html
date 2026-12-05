@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> Home page </title>
+<style>
+*
+{
+font-family: "Palatino Linotype", serif;
+}
+body
+{
+background-color: #252C35;
+color: #F3EDE3;
+margin: 0;
+}
+h3
+{
+font-size: 40px;
+margin: 0;
+}
+h5
+{
+font-size: 20px;
+margin: 10px;
+}
+h6
+{
+background-color: #252C35;
+color: #F3EDE3; 
+font-size: 50px;
+text-align: center;
+margin: 0;
+}
+.introduction
+{
+border: 2px solid #F3EDE3;
+margin: 10px;
+padding: 50px;
+padding-bottom: 0;
+}
+.collections
+{
+color:#F3EDE3;
+font-size: 20px;
+font-style: italic;
+font-weight: bold;
+align-self: flex-end;
+margin-right: 10px;
+}
+.whole
+{
+border: 2px solid #F3EDE3;
+margin: 50px;
+padding: 30px;
+}
+.featured1box
+{
+border: none;
+display: flex;
+align-items: flex-start;
+gap: 0;
+}
+.featuredAbout
+{
+border: none;
+border-left: 2px solid #F3EDE3;
+padding-top: 20px;
+display: flex;
+flex: 1;
+flex-direction: column;
+align-self: stretch;
+justify-content: flex-start;
+align-items: flex-start;
+gap: 0;
+}
+.about
+{
+font-size:40px;
+margin-bottom: 10px;
+margin-left: 10px;
+text-align: left;
+}
+h4
+{
+background-color: #252C35;
+color: #F3EDE3;
+font-size: 20px;
+font-family: "Palatino Linotype", serif;
+margin: 50px 10px 50px 10px;
+}
+hr
+{
+border-top: 2px solid #F3EDE3;
+margin: 0 -30px;
+}
+.featured
+{
+flex: 1;
+margin: 20px;
+color: #F3EDE3;
+}
+#slider
+{
+display: flex;
+overflow-x: auto;
+scroll-snap-type: x mandatory;
+scroll-behavior: smooth;
+scrollbar-width: none;
+}
+slider::-webkit-scrollbar
+{
+display: none;
+scrollbar-width: none;
+}
+#slider img
+{
+width: 100%;
+height: 500px;
+object-fit: contain;
+flex-shrink: 0;
+scroll-snap-align: center;
+}
+footer
+{
+background-color: #252C35;
+color: #F3EDE3;
+border-top: 2px solid #F3EDE3;
+text-align: center;
+padding: 15px;
+font-family: "Palatino Linotype", serif;
+}
+footer p
+{
+margin: 5px;
+font-size: 14px;
+}
+</style>
+</head>
+<body>
+<main>
+<div class="whole">
+<h6> Discover your style. Dress with intention. Be Demure.</h6>
+<hr>
+<h4>Welcome to Demure, a fashion lookbook that celebrates individuality, timeless elegance, and conscious fashion. More than just an apparel brand, Demure is a creative space where fashion meets inspiration, offering curated looks, a shopping experience, and a style guidebook to help individuals discover and express their personal style.
+
+Inspired by the charm of vintage fashion magazines, the simplicity of minimalist aesthetics, and the growing appreciation for sustainable clothing, Demure was envisioned as a platform that makes fashion both meaningful and accessible. It brings together carefully curated apparel from independent small-scale creators, emerging fashion brands, and aspiring models, giving local talents an opportunity to showcase their creativity and reach a wider audience.
+
+With an emphasis on eco-friendly materials, thoughtful craftsmanship, and comfortable designs, Demure encourages a more mindful approach to dressing—one that values quality, individuality, and the environment over fleeting trends. Through its lookbooks and styling guidebook, customers can explore outfit inspirations, learn how to coordinate pieces, and find clothing that reflects their personality.
+
+Rooted in local creativity, Demure extends its presence through branches in Bulacan, Malabon, and Parañaque, bringing its vision of sustainable, expressive, and effortlessly elegant fashion closer to its community.
+
+At Demure, we believe fashion is more than what you wear—it is a reflection of who you are, what you value, and how you choose to express yourself.</h4>
+
+<hr>
+
+<div class="container">
+<div class="featured1box">
+<section class="featured">
+<h3> Featured: Casual Chic</h3>
+<div id="slider">
+<img src="featured1.jpg" alt="Casual-Chic">
+</div>
+</section>
+
+<div class="featuredAbout">
+<h3 class="about"> About </h3>
+<h5 class="aboutcasualchic"> This Casual Chic dress pairs a cozy, ivory off-the-shoulder knit bodice with a flowing, dusty-rose pleated skirt adorned with delicate 3D floral appliqués. Crafted from a sustainable blend of organic bamboo fibers and recycled botanical silk, the fabric feels weightless and breathable against your skin. Every stitch is designed with eco-friendly, zero-waste dyes that protect the planet while keeping the colors soft and luminous. Its relaxed ribbed neckline and gentle stretch waistband move with you effortlessly, giving you perfect comfort from morning coffee to evening dinner.</h5>
+<a href="collections.html" class ="collections">Collections: Styles & Looks </a>
+</div>
+</div>
+</div>
+<hr>
+
+<div class="container">
+<div class="featured1box">
+<section class="featured">
+<h3> Featured: Winter</h3>
+<div id="slider">
+<img src="featuredwinter.jpg" alt="Winter">
+</div>
+</section>
+
+<div class="featuredAbout">
+<h3 class="about"> About </h3>
+<h5 class="aboutcasualchic"> Inspired by the timeless elegance of European winter fashion and the warmth of cozy cottagecore aesthetics, this winter look blends classic sophistication with effortless comfort. Featuring a soft ivory knit, a warm camel coat, and a charming plaid skirt, each piece creates a harmonious balance of style and coziness. Crafted with eco-conscious materials, sustainable fibers, and thoughtfully sourced fabrics, this ensemble embraces fashion that cares for both you and the planet. Designed for warmth, breathability, and ease of movement, it keeps you comfortable through chilly mornings and leisurely afternoon strolls. A perfect expression of sustainable winter fashion, where elegance meets everyday comfort.</h5>
+
+<a href = "collections.html" class ="collections">Collections: Winter Apparel </a>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+document.querySelectorAll(".slider").forEach(function(slider)
+{
+setInterval(function()
+{
+const atEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 5;
+if (atEnd)
+{
+slider.scrollTo({ left: 0 });
+}
+else
+{
+slider.scrollBy({ left: slider.clientWidth });
+}
+}, 3000);
+});
+</script>
+
+<footer>
+<p><em>Discover your style. Dress with intention. Be Demure.</em></p>
+<p>Bulacan | Malabon | Parañaque</p>
+<p>demurest_elegant@gmail.com | 0998 343 7445</p>
+<p>&copy; 2026 Demure. All rights reserved.</p>
+</footer>
+
+</main>
+</body>
+</html>

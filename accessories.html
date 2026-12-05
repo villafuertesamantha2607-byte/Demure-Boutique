@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> Accessories </title>
+<style>
+body
+{
+background-color: #F3EDE3;
+color: #252C35;
+font-family: "Palatino Linotype", serif;
+margin: 0;
+}
+header
+{
+font-size: 50px;
+text-align: center;
+font-weight: bold;
+margin: 10px;
+}
+hr
+{
+border: 2px solid #252C35;
+margin-bottom: 20px;
+}
+.ordersgrid
+{
+border: 2px solid #252C35;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+display: grid;
+grid-template-columns: auto;
+align-items: start;
+gap: 40px;
+margin: 0 50px 50px;
+padding: 20px 0;
+}
+.order1
+{
+position: relative;
+border-radius: 15px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+text-align: center;
+overflow: hidden;
+transition: transform 0.3s;
+}
+.order1:hover
+{
+transform: translateY(-8px);
+}
+.order1 img
+{
+display: block;
+width: 100%;
+height: auto;
+}
+.order1 h4
+{
+position: absolute;
+bottom: 0;
+left: 0;
+right: 0;
+margin: 0;
+padding: 10px;
+background-color: rgba(243, 237, 227, 0.8);
+}
+.item
+{
+display: flex;
+align-items: flex-start;
+gap: 15px;
+padding: 0 20px;
+}
+.item .order1
+{
+width: 250px;
+}
+h3
+{
+font-size: 50px;
+margin-top: 0;
+margin-bottom: 10px;
+line-height: 1;
+}
+p
+{
+font-size: 30px;
+}
+.colors
+{
+display: flex;
+flex-wrap: wrap;
+align-content: flex-start;
+gap: 8px;
+width: 400px;
+margin-left: 70px;
+margin-top: 0;
+}
+.colors p
+{
+width: 100%;
+margin: 0;
+font-weight: bold;
+}
+.colors input
+{
+position: absolute;
+opacity: 0;
+}
+.colors span
+{
+display: block;
+border: 2px solid #252C35;
+padding: 8px;
+text-align: center;
+cursor: pointer;
+min-width: 50px;
+}
+.colors span:hover
+{
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.colors input:checked + span
+{
+background-color: #252C35;
+color: #F3EDE3;
+}
+.colors input:focus-visible + span
+{
+outline: 3px solid #EC4C89;
+}
+.qty
+{
+display: flex;
+width: 100%;
+gap: 5px;
+}
+.qty button
+{
+width: 40px;
+height: 40px;
+border: 2px solid #252C35;
+background-color: #252C35;
+color: #F3EDE3;
+font-size: 20px;
+cursor: pointer;
+}
+.colors .qty input
+{
+position: static;
+opacity: 1;
+width: 60px;
+border: 2px solid #252C35;
+text-align: center;
+font-size: 18px;
+}
+.order-btn
+{
+width: 100%;
+margin-top: 10px;
+padding: 12px;
+border: 2px solid #252C35;
+background-color: #252C35;
+color: #F3EDE3;
+font-family: "Palatino Linotype", serif;
+font-size: 18px;
+cursor: pointer;
+}
+.order-btn:hover
+{
+background-color: #F3EDE3;
+color: #252C35;
+}
+dialog
+{
+background-color: #F3EDE3;
+color: #252C35;
+border: 2px solid #252C35;
+border-radius: 15px;
+padding: 20px 40px;
+font-size: 20px;
+}
+dialog::backdrop
+{
+background-color: rgba(0, 0, 0, 0.5);
+}
+.item + .item
+{
+border-top: 2px solid #252C35;
+padding-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<header> Accessories </header>
+<hr>
+<div class="ordersgrid">
+
+<div class="item">
+
+<div class="order1">
+<img src="jewelry1.jpg" alt="Silver Set">
+<h4> Silver Set </h4>
+</div>
+
+<div class="colors">
+<h3> Glacier Pavé Jewelry Set </h3>
+<p> Price: &#8369;290 </p>
+
+<p>Items:</p>
+<div class="qty">
+<button type="button" class="minus">−</button>
+<input type="number" value="1" min="1" max="99" readonly>
+<button type="button" class="plus">+</button>
+</div>
+
+<button type="button" class="order-btn">ORDER</button>
+</div>
+</div>
+
+<div class="item">
+
+<div class="order1">
+<img src="gold1.jpg" alt="Gold Set">
+<h4> Gold Set </h4>
+</div>
+
+<div class="colors">
+<h3> Luminous Glisten Collection </h3>
+<p> Price: &#8369; 380 </p>
+
+<p>Items:</p>
+<div class="qty">
+<button type="button" class="minus">−</button>
+<input type="number" value="1" min="1" max="99" readonly>
+<button type="button" class="plus">+</button>
+</div>
+
+<button type="button" class="order-btn">ORDER</button>
+</div>
+</div>
+<script>
+document.querySelectorAll(".qty").forEach(function(box)
+{
+const input = box.querySelector("input");
+
+box.querySelector(".plus").addEventListener("click", function()
+{
+input.stepUp();
+});
+
+box.querySelector(".minus").addEventListener("click", function()
+{
+input.stepDown();
+});
+});
+
+const payment = document.getElementById("payment");
+
+document.querySelectorAll(".order-btn").forEach(function(button)
+{
+button.addEventListener("click", function()
+{
+payment.returnValue = "";
+payment.showModal();
+});
+});
+
+payment.addEventListener("close", function()
+{
+if (payment.returnValue === "confirm")
+{
+const choice = payment.querySelector("input[name='pay']:checked").value;
+alert("You chose: " + choice);
+}
+});
+</script>
+
+</body>
+</html>
