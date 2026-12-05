@@ -101,6 +101,39 @@ margin: 20px;
 font-size: 18px;
 }
 }
+  .top
+{
+position: relative;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+.top header
+{
+order: 1;
+}
+.search
+{
+order: 2;
+position: absolute;
+right: 30px;
+top: 50%;
+transform: translateY(-50%);
+}
+@media (max-width: 900px)
+{
+.search
+{
+position: static;
+transform: none;
+margin-bottom: 10px;
+text-align: center;
+}
+#results
+{
+position: static;
+}
+}
 
 </style>
 
