@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title> New Arrivals </title>
 <style>
-
 body
 {
 background-color: #F3EDE3;
@@ -14,10 +14,7 @@ margin: 0;
 }
 header
 {
-background-color: #F3EDE3;
-color: #252C35;
 font-size: 50px;
-font-family: "Palatino Linotype", serif;
 text-align: center;
 font-weight: bold;
 margin: 10px;
@@ -61,22 +58,20 @@ height: auto;
 {
 margin: 10px;
 }
-@media (max-width: 600px)
+@media (max-width: 1200px)
 {
 header
 {
-font-size: 70px;
-height: 300px;
+font-size: 32px;
 }
-a
+.orders-grid
 {
-width: auto;
-height: auto;
-margin: 20px;
-font-size: 18px;
+grid-template-columns: repeat(auto-fit, minmax(150px, 250px));
+gap: 15px;
+margin: 0 10px 30px;
+padding: 12px;
 }
 }
-
 </style>
 </head>
 <body>
@@ -116,8 +111,6 @@ font-size: 18px;
 </div>
 
 </div>
-
-
 
 </body>
 </html>
